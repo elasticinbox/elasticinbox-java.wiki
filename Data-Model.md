@@ -101,7 +101,7 @@ Each time message deleted, ElasticInbox will remove it from all label indexes an
 Sample contents:
 ```
 "IndexLabels" {
-    "username@elasticinbox.com:purge" {
+    "user@elasticinbox.com:purge" {
         "550e8400-e29b-41d4-a716-446655440000" : "892e8300-e29b-41d4-a716-446655440000",
         "892e8300-e29b-41d4-a716-446655440000" : "892e8300-e29b-41d4-a716-446655440000",
         "a0232400-e29b-41d4-a716-446655440000" : "892e8300-e29b-41d4-a716-446655440000",
@@ -139,7 +139,7 @@ create column family Counters with
 Sample contents:
 ```
 "Counters" {
-    "username@elasticinbox.com" {
+    "user@elasticinbox.com" {
         "l:1" {  # label ID, or other counter identified
             "total_bytes" : 18239090,
             "total_msg"   : 394,
