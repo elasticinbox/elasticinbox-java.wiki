@@ -1,1 +1,1 @@
-Welcome to the elasticinbox wiki!
+* [[Data Model]]
