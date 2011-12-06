@@ -1,1 +1,11 @@
+ElasticInbox is a scalable, distributed email store.
+
+Message metadata (parsed message headers and optionally contents) stored in Apache Cassandra, while message sources stored separately on a blob store (most of well known private and public blob stores are supported).
+
+More information:
+
 * [[Data Model]]
+* [[Labels and Markers]] are used instead of Folders and Flags
+* [[LMTP LDA]]
+* [[RESTful API]]
+* [[Monitoring]]
