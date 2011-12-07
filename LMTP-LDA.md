@@ -1,0 +1,1 @@
+ElasticInbox can act as Local Delivery Agent using LMTP protocol and store inbound messages. Default port number is 2400 (configurable).
