@@ -1,4 +1,4 @@
-## Getting Source (for Eclipse)
+## Setup IDE Project (Eclipse)
 
 Following setup guide is for Eclipse, but shouldn't be very different for others. Before you start make sure you have Maven and EGit plugins for Eclipse installed.
 
