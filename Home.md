@@ -9,5 +9,6 @@ More information:
 * [[LMTP LDA]]
 * [[RESTful API]]
 * [[Monitoring]]
+* Setting up [[Development Environment]]
 
 Download binary package: <https://github.com/elasticinbox/elasticinbox/downloads>
