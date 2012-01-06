@@ -33,7 +33,7 @@ blobstore_profiles:
     credential: myverylongawssecret
 ```
 
-> NOTE: Once configured, blob store profile names should never be changed and should be identical on all ElasticInbox nodes. This is because profile names are stored in metadata (as seen above). ElasticInbox does not verify profile configurations on the nodes (this may change in future).
+**NOTE:** Once configured, blob store profile names should never be changed and should be identical on all ElasticInbox nodes. This is because profile names are stored in metadata (as seen above). ElasticInbox does not verify profile configurations on the nodes (this may change in future).
 
 Messages are written to the blob store configured in `blobstore_write_profile` parameter, but can be read from any configured blob store.
 
