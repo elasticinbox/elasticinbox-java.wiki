@@ -5,6 +5,7 @@ Message metadata (parsed message headers and optionally contents) stored in Apac
 More information:
 
 * [[Data Model]]
+* [[Blob Storage]]
 * [[Labels and Markers]] are used instead of Folders and Flags
 * [[LMTP LDA]]
 * [[RESTful API]]
