@@ -408,8 +408,8 @@ Location: http://localhost:8080/rest/v1/user@elasticinbox.com/mailbox/message/e5
 
 This operation is similar to the "store message" but it is handy for updating already existing message. Update process is performed in following steps:
 
-# Store new message with new messageId but preserving existing labels and markers.
-# Then delete updated message.
+* Store new message with new messageId but preserving existing labels and markers.
+* Then delete updated message.
 
 As a result all information other than labels and markers will be replaced with the new content (and removed if does not exist in the new version).
 
