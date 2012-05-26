@@ -141,7 +141,8 @@ Sample contents:
     "user@elasticinbox.com" {
         "l:0:b" : 18239090,   # bytes, composite type, label ID, or other counter identified
         "l:0:m" : 394,        # messages
-        "l:0:u" : 12          # unread
+        "l:0:u" : 12,         # unread
+        ...
     }
 }
 ```
