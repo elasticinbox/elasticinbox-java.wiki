@@ -114,25 +114,24 @@ Note that delete message operation does not remove message from MessageMetadata 
 
 ### Counters CF
 
-Counters is a super column family. Counters keep track of mailbox stats (potentially may be used for POP3 and IMAP serial ID generation).
+Counters is a column family. Counters keep track of mailbox stats (potentially may be used for POP3 and IMAP serial ID generation).
 
 Following stats are currently stored for each label:
 
-* Size in Bytes
+* Size in Bytes (only available for ALL_MAILS label)
 * Total message count
 * New message count
 
-For total mailbox stats use label with ID = 0 (All Messages).
+For total mailbox stats use label with ID = 0 (ALL_MAILS).
 
 Schema syntax:
 ```
 create column family Counters with
-	column_type=Super and
-	default_validation_class=CounterColumnType and 
-	replicate_on_write=true and
+	comparator='CompositeType(UTF8Type,UTF8Type,UTF8Type)' and
 	key_validation_class=UTF8Type and
-	comparator=UTF8Type and
-	subcomparator=AsciiType and
+	default_validation_class=CounterColumnType and
+	replicate_on_write=true and
+	rows_cached=300000 and
 	comment='All counters for an account';
 ```
 
@@ -140,10 +139,9 @@ Sample contents:
 ```
 "Counters" {
     "user@elasticinbox.com" {
-        "l:1" {  # label ID, or other counter identified
-            "total_bytes" : 18239090,
-            "total_msg"   : 394,
-            "new_msg"     : 12
-        }
+        "l:0:b" : 18239090,   # bytes, composite type, label ID, or other counter identified
+        "l:0:m" : 394,        # messages
+        "l:0:u" : 12          # unread
+    }
 }
 ```
