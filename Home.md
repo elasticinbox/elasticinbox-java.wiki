@@ -8,7 +8,7 @@ More information:
 * [[Blob Storage]]
 * [[Labels and Markers]] are used instead of Folders and Flags
 * [[LMTP LDA]]
-* [[RESTful API]]
+* [RESTful API](http://api.elasticinbox.com/)
 * [[Monitoring]]
 * Setting up [[Development Environment]]
 
