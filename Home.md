@@ -9,6 +9,7 @@ More information:
 * [[Labels and Markers]] are used instead of Folders and Flags
 * [[LMTP LDA]]
 * [RESTful API](http://api.elasticinbox.com/)
+* [[Encryption]]
 * [[Monitoring]]
 * Setting up [[Development Environment]]
 
