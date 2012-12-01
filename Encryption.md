@@ -1,4 +1,4 @@
-Storing email messages on the public cloud such as AWS S3 can be insecure and unacceptable. ElasticInbox supports encryption of the email blobs.
+Storing email messages on the public cloud such as AWS S3 can be insecure and unacceptable. ElasticInbox supports encryption of the email blobs. Currently only AES encryption (CBC with PKCS5 padding) is supported.
 
 In order to enable encryption, first you need to create Java JCE Keystore and add at least one symmetric key into it. Following command generates new AES-128 key with alias `mykey1` and adds it to the keystore:
 
