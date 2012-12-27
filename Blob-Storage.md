@@ -17,6 +17,7 @@ Blob URI above has 3 parts:
 It is possible to configure one or more blob stores in `elasticinbox.yaml`. For instance, AWS S3 and OpenStack can coexist in the same setup:
 
 ```yaml
+### Blob storage settings
 blobstore_profiles:
   openstack-example:
     provider: swift
@@ -47,3 +48,16 @@ Each blob profile has following properties:
  * **Api Version.** Optional.
 
 Support for multi-cloud blob stores enables even greater scalability and flexibility. For instance, you can start with public cloud such as AWS S3 and later move to private cloud. Migration process will be smooth and without downtime. This technique also can facilitate migration from legacy filesystem storage to ElasticInbox.
+
+### Compression
+In order to save space and network traffic you can enable blob compression from the config:
+
+```
+# compress objets writted to the blob store
+blobstore_enable_compression: true
+```
+
+ElasticInbox uses standard Deflate algorithm (RFC1951) for compression. Compressed blobs will have ".dfl" suffix. This is how compressed files are differentiated from uncompressed ones.
+
+### Encryption
+Security is important when considering public cloud. ElasticInbox supports encryption of all blobs before sending them to your cloud provider. For more see [[Encryption]]
