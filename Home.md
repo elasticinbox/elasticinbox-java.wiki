@@ -8,6 +8,7 @@ More information:
 * [[Blob Storage]]
 * [[Labels and Markers]] are used instead of Folders and Flags
 * [[LMTP LDA]]
+* [[POP3 and IMAP]]
 * [RESTful API](http://api.elasticinbox.com/)
 * [[Encryption]]
 * [[Monitoring]]
