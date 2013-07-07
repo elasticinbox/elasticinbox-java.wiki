@@ -79,7 +79,7 @@ In order to save space and network traffic you can enable blob compression from 
 blobstore_enable_compression: true
 ```
 
-ElasticInbox uses standard Deflate algorithm (RFC1951) for compression. Compressed blobs will have ".dfl" suffix. This is how compressed files are differentiated from uncompressed ones.
+ElasticInbox uses standard Deflate algorithm (RFC1951) for compression. Compressed blobs will have `c=dfl` parameter in URL. This is how compressed files are differentiated from uncompressed ones.
 
 ### Encryption
 Security is important when considering public cloud. ElasticInbox supports encryption of all blobs before sending them to your cloud provider. For more see [[Encryption]]
