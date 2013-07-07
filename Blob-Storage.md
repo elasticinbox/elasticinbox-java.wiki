@@ -57,7 +57,7 @@ Email conversations without large attachments are typically producing blobs of a
 
 To enable hybrid mode, define threshold of maximum blob size to be stored in metadata store (e.g. Cassandra) in the configuration file:
 
-```javascript
+```yaml
 # Maximum blob size in bytes which can be stored in the database.
 # Blobs larger than this value will be stored with the deafult blob profile (blobstore_write_profile).
 # If compression enabled, this threshold will be applied to a compressed blob size.
