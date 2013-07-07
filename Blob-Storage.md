@@ -16,7 +16,7 @@ Blob URI above has 3 parts:
 
 It is possible to configure one or more blob stores in `elasticinbox.yaml`. For instance, AWS S3 and OpenStack can coexist in the same setup:
 
-```
+```yaml
 ### Blob storage settings
 blobstore_profiles:
   openstack-example:
