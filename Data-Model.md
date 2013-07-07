@@ -75,6 +75,7 @@ Sample contents:
 
 Schema syntax:
 ```sql
+CREATE COLUMN FAMILY MessageBlob WITH
     key_validation_class = 'CompositeType(TimeUUIDType, Int32Type)' AND
     comparator = Int32Type AND
     caching = keys_only AND
