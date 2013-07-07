@@ -4,7 +4,7 @@ ElasticInbox designed to easily store millions of emails with linear scalability
 
 Metadata record for each message contain Blob URI in the following format:
 
-```
+```yaml
 blob://blob-profile/f1ca99e0-99a0-11e2-95f0-040cced3bd7a:email@domail.tld?c=dfl&e=ekey2
 blob://db/f1ca99e0-99a0-11e2-95f0-040cced3bd7a?c=dfl&b=1
 ```
