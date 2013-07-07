@@ -1,7 +1,8 @@
-ElasticInbox uses 4 column families:
+ElasticInbox uses 5 column families (tables):
 
 * Accounts
 * MessageMetadata
+* MessageBlob
 * IndexLabels
 * Counters
 
@@ -14,15 +15,15 @@ Complete schema can be found here: <https://github.com/elasticinbox/elasticinbox
 This CF contains account information such as labels.
 
 Schema syntax:
-```
-create column family Accounts with 
-	key_validation_class=UTF8Type and
-	rows_cached=100000 and
-	comment='Basic information about accounts';
+```sql
+CREATE COLUMN FAMILY Accounts WITH 
+	key_validation_class = UTF8Type AND
+	caching = all AND
+	comment = 'Basic information about accounts';
 ```
 
 Sample contents:
-```
+```javascript
 "Accounts" {
     "user@elasticinbox.com" {
         "label:0"  : "all",
@@ -33,24 +34,25 @@ Sample contents:
 }
 ```
 
-### MessageMetadata CF
+### MessageMetadata SCF
 
-MessageMetadata is a super column family. Each row contains all messages for the particular account identified by email address. This helps to store all messages for an account on the same Cassandra node and speedup read operation.
+`MessageMetadata` is a super column family. Each row contains all messages for the particular account identified by email address. This helps to store all messages for an account on the same Cassandra node and speedup read operation.
 
-Each super column contains information about particular message identified and ordered by message UUID. Message UUID generated based on the message time.
+Each super column contains information about particular message, identified and ordered by message UUID. Message UUID generated based on the message time.
 
 Schema syntax:
-```
-create column family MessageMetadata with 
-	column_type=Super and 
-	key_validation_class=UTF8Type and
-	comparator=TimeUUIDType and 
-	subcomparator=BytesType and
+```sql
+CREATE COLUMN FAMILY MessageMetadata WITH 
+	column_type = Super AND
+	key_validation_class = UTF8Type AND
+	comparator = TimeUUIDType AND 
+	subcomparator = BytesType AND
+	caching = keys_only AND
 	comment='Message metadata including headers, labels, markers, physical location, etc.';
 ```
 
 Sample contents:
-```
+```javascript
 "MessageMetadata" {
     "user@elasticinbox.com" {
         "550e8400-e29b-41d4-a716-446655440000" {
@@ -67,21 +69,48 @@ Sample contents:
 }
 ```
 
-### IndexLabels CF
+### MessageBlob CF
 
-IndexLabels is reverse index for labels. Each row uniquely identified by composite key of email address and label id. Contents of each label index are message UUIDs which belong to this label and sorted as TimeUUID.
+`MessageBlob` column family is used for storing chunks of message blob. When enabled, Cassandra can be used as a blob storage and store message blobs in 128K chunks. Each key contains of message UUID and block ID. Columns represent sub-block ID and block data. For more see ...
 
 Schema syntax:
-```
-create column family IndexLabels with
-	key_validation_class=UTF8Type and
-	comparator=TimeUUIDType and 
-	rows_cached=100000 and
-	comment='Message ID indexes grouped by labels and ordered by time';
+```sql
+    key_validation_class = 'CompositeType(TimeUUIDType, Int32Type)' AND
+    comparator = Int32Type AND
+    caching = keys_only AND
+    comment='Chunked message blobs';
 ```
 
 Sample contents:
+```javascript
+"MessageBlob" {
+    "550e8400-e29b-41d4-a716-446655440000:0" {
+        "0" : "binary.message.content.for.block.0.subblock.0"
+        ...
+    },
+    "550e8400-e29b-41d4-a716-446655440000:1" {
+        "0" : "binary.message.content.for.block.1.subblock.0"
+        ...
+    },
+    ...
+}
 ```
+
+### IndexLabels CF
+
+`IndexLabels` is reverse index for labels. Each row uniquely identified by composite key of email address and label id. Contents of each label index are message UUIDs which belong to this label and sorted as TimeUUID.
+
+Schema syntax:
+```sql
+CREATE COLUMN FAMILY IndexLabels WITH
+	key_validation_class = UTF8Type AND
+	comparator = TimeUUIDType AND 
+	caching = all AND
+	comment = 'Message ID indexes grouped by labels and ordered by time';
+```
+
+Sample contents:
+```javascript
 "IndexLabels" {
     "user@elasticinbox.com:1" {
         "550e8400-e29b-41d4-a716-446655440000" : null,
@@ -94,12 +123,12 @@ Sample contents:
 
 #### Purge Indexes
 
-In addition to the normal label indexes, there's specific _purge index_ type in IndexLabels CF. Purge index keeps track of deleted messages.
+In addition to the normal label indexes, there's specific _purge index_ type in `IndexLabels` CF. Purge index keeps track of deleted messages.
 
 Each time message deleted, ElasticInbox will remove it from all label indexes and add entry to purge index. Purge index's column name is timestamp of delete event (in form of TimeUUID) and column value is message UUID.
 
 Sample contents:
-```
+```javascript
 "IndexLabels" {
     "user@elasticinbox.com:purge" {
         "550e8400-e29b-41d4-a716-446655440000" : "892e8300-e29b-41d4-a716-446655440000",
@@ -110,33 +139,33 @@ Sample contents:
 }
 ```
 
-Note that delete message operation does not remove message from MessageMetadata and Blob Store. This is done in order to 1) speedup delete operation, 2) provide restore mechanism in case of accidental deletes. Deleted messages can be purged by issuing relevant command from API.
+**NOTE:** delete message operation does not remove message from MessageMetadata and Blob Store. This is done in order to 1) speedup delete operation, 2) provide restore mechanism in case of accidental deletes. Deleted messages should be periodically purged using API call.
 
 ### Counters CF
 
-Counters is a column family. Counters keep track of mailbox stats (potentially may be used for POP3 and IMAP serial ID generation).
+`Counters` is a column family which keeps track of mailbox stats (potentially may be used for IMAP serial ID generation).
 
 Following stats are currently stored for each label:
 
-* Size in Bytes (only available for ALL_MAILS label)
+* Size in Bytes (only available for `ALL_MAILS` label)
 * Total message count
 * New message count
 
-For total mailbox stats use label with ID = 0 (ALL_MAILS).
+For total mailbox stats query `ALL_MAILS` label (ID=0).
 
 Schema syntax:
-```
-create column family Counters with
-	comparator='CompositeType(UTF8Type,UTF8Type,UTF8Type)' and
-	key_validation_class=UTF8Type and
-	default_validation_class=CounterColumnType and
-	replicate_on_write=true and
-	rows_cached=300000 and
-	comment='All counters for an account';
+```sql
+CREATE COLUMN FAMILY Counters WITH
+	comparator = 'CompositeType(UTF8Type,UTF8Type,UTF8Type)' AND
+	key_validation_class = UTF8Type AND
+	default_validation_class = CounterColumnType AND
+	replicate_on_write = true AND
+	caching = all AND
+	comment = 'All counters for an account';
 ```
 
 Sample contents:
-```
+```javascript
 "Counters" {
     "user@elasticinbox.com" {
         "l:0:b" : 18239090,   # bytes, composite type, label ID, or other counter identified
