@@ -71,7 +71,7 @@ Sample contents:
 
 ### MessageBlob CF
 
-`MessageBlob` column family is used for storing chunks of message blob. When enabled, Cassandra can be used as a blob storage and store message blobs in 128K chunks. Each key contains of message UUID and block ID. Columns represent sub-block ID and block data. For more see ...
+When enabled, `MessageBlob` column family is used to store chunks of message blobs. Cassandra can be used as a blob storage and store messages in 128K chunks. Each key contains of message UUID and block (chunk) ID. In turn, columns represent sub-block ID and block data. For more see ...
 
 Schema syntax:
 ```sql
