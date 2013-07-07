@@ -44,7 +44,7 @@ Messages are written to the blob store configured in `blobstore_write_profile` p
 
 Each blob profile has following properties:
 
- * **Provider.** Blob store provider. ElasticInbox supports most of blob stores through jClouds. However, in default configuration only support for `aws-s3` (AWS S3), `swift` (OpenStack) and `filesystem` is included.
+ * **Provider.** Blob store provider. ElasticInbox supports most of blob stores through jClouds. However, in default configuration only support for `aws-s3` (AWS S3), `swift` (OpenStack), `azure` (Microsoft Azure) and `filesystem` is included.
  * **Endpoint.** Endpoint for blob store.
  * **Container.** Container name. On AWS S3 it's known as bucket.
  * **Identity.** Identity or username of your blob store account.
