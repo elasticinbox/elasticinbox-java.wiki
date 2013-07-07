@@ -49,11 +49,29 @@ Each blob profile has following properties:
 
 Support for multi-cloud blob stores enables even greater scalability and flexibility. For instance, you can start with public cloud such as AWS S3 and later move to private cloud. Migration process will be smooth and without downtime. This technique also can facilitate migration from legacy filesystem storage to ElasticInbox.
 
+### Hybrid Storage
+
+In hybrid mode, ElasticInbox can use metadata store for small and cloud storage for large blobs.
+
+Email conversations without large attachments are typically producing blobs of a very small size. Depending on the nature of a mail service, number of small blobs (less than 24K) can reach 95% of total email traffic (based on our evaluations). Since most of the cloud providers charge per request, saving small files in local metadata store would be more efficient and economic.
+
+To enable hybrid mode, define threshold of maximum blob size to be stored in metadata store (e.g. Cassandra) in the configuration file:
+
+```javascript
+# Maximum blob size in bytes which can be stored in the database.
+# Blobs larger than this value will be stored with the deafult blob profile (blobstore_write_profile).
+# If compression enabled, this threshold will be applied to a compressed blob size.
+# Set to 0 to disable using database as a blob storage. Maximum allowed value 128K.
+database_blob_max_size: 32768
+```
+
+To disable hybrid storage set `database_blob_max_size` to `0`. Currently maximum supported blob size in metadata store is 128K. Recommended value is between 12-30K. When compression enabled, threshold applied to the compressed blob size.
+
 ### Compression
 In order to save space and network traffic you can enable blob compression from the config:
 
 ```
-# compress objets writted to the blob store
+# Compress objects written to the blob store (including database blobs)
 blobstore_enable_compression: true
 ```
 
