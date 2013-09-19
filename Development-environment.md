@@ -62,7 +62,7 @@ For integration tests run:
 mvn clean integration-test
 ``
 
-_Note: Currently integration tests only REST APIs and requires local Cassandra setup._
+_Note: Currently unit and integration tests require local Cassandra setup._
 
 To build package (package will be available at ``/assembly/target``):
 
