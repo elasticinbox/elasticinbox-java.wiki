@@ -12,7 +12,7 @@ Complete schema can be found here: <https://github.com/elasticinbox/elasticinbox
 
 ### Accounts CF
 
-This CF contains account information such as labels.
+This CF contains account information such as labels and custom attributes.
 
 Schema syntax:
 ```sql
@@ -29,6 +29,10 @@ Sample contents:
         "label:0"  : "all",
         "label:1"  : "inbox",
         "label:2"  : "drafts",
+        ...
+        "label:1234" : "MyLabel",
+        "lattr:1234:color" : "Green",
+        "lattr:1234:MyAttribute" : "My Text Value",
         ...
     }
 }
