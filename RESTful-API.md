@@ -1,1 +1,1 @@
-Moved to: [http://api.elasticinbox.com](api.elasticinbox.com)
+Moved to: [https://elasticinbox.github.io/api]()
